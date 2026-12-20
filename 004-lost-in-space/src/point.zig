@@ -16,13 +16,13 @@ pub const Point = struct {
         };
     }
 
-    /// Convert a point from Normalized Device Coordinates to Screen Space Coordinates (pixels).
+    /// Convert a point from normalized device coordinates to screen space coordinates (pixels).
     /// This is known as the viewport transform.
     pub fn toScreenSpace(self: Point, width: f32, height: f32) Point {
         return .{
             .x = (self.x + 1) / 2 * width,
             // We have to flip the sign for the Y axis, since NDCs have +Y up,
-            // whereas Screen Space Coordinates have +Y down.
+            // whereas screen space coordinates have +Y down.
             .y = (1 - self.y) / 2 * height,
             .size = self.size,
         };

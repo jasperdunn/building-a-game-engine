@@ -17,14 +17,14 @@ pub const Point = struct {
         };
     }
 
-    /// Convert a point from Normalized Device Coordinates to Screen Space Coordinates (pixels).
+    /// Convert a point from normalized device coordinates to screen space coordinates (pixels).
     /// This is known as the viewport transform.
     pub fn toScreenSpace(self: Point, width: f32, height: f32) Point {
         return .{
             .position = .{
                 .x = (self.position.x + 1) / 2 * width,
                 // We have to flip the sign for the Y axis, since NDCs have +Y up,
-                // whereas Screen Space Coordinates have +Y down.
+                // whereas screen space coordinates have +Y down.
                 .y = (1 - self.position.y) / 2 * height,
                 .z = self.position.z,
             },
@@ -32,13 +32,13 @@ pub const Point = struct {
         };
     }
 
-    /// Convert a point from view space to Normalized Device Coordinates (NDC)
+    /// Convert a point from view space to normalized device coordinates (NDC)
     /// by applying a basic perspective projection and the perspective divide.
     pub fn toNDC(self: Point) Point {
         return .{
             .position = .{
-                // We divide X and Y by the point's distance from the camera, which is -z since the
-                // camera faces down the -Z axis. This makes things appear smaller the further away
+                // We divide x and y by the point's distance from the camera, which is -z since the
+                // camera faces down the negative Z axis. This makes things appear smaller the further away
                 // they are. This is the perspective divide.
                 .x = self.position.x / -self.position.z,
                 .y = self.position.y / -self.position.z,
