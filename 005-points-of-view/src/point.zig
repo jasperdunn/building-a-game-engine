@@ -23,7 +23,8 @@ pub const Point = struct {
         return .{
             .position = .{
                 .x = (self.position.x + 1) / 2 * width,
-                // We have to flip the sign for the Y axis, since NDCs have +Y up, whereas Screen Space Coordinates have +Y down.
+                // We have to flip the sign for the Y axis, since NDCs have +Y up,
+                // whereas Screen Space Coordinates have +Y down.
                 .y = (1 - self.position.y) / 2 * height,
                 .z = self.position.z,
             },
@@ -31,12 +32,14 @@ pub const Point = struct {
         };
     }
 
-    /// Convert a point from view space to Normalized Device Coordinates.
-    /// This is known as the perspective divide.
+    /// Convert a point from view space to Normalized Device Coordinates (NDC)
+    /// by applying a basic perspective projection and the perspective divide.
     pub fn toNDC(self: Point) Point {
         return .{
             .position = .{
-                // We divide by -Z because the camera looks towards -Z, everything visible has a negative Z value.
+                // We divide X and Y by the point's distance from the camera, which is -z since the
+                // camera faces down the -Z axis. This makes things appear smaller the further away
+                // they are. This is the perspective divide.
                 .x = self.position.x / -self.position.z,
                 .y = self.position.y / -self.position.z,
                 .z = self.position.z,
