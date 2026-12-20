@@ -19,7 +19,8 @@ pub fn main() !void {
     defer renderer.deinit();
 
     // This built-in feature of the SDL Renderer allows us to sync to the display's refresh rate
-    // instead of hardcoding an FPS cap like we were doing in the previous article.
+    // instead of hardcoding an FPS cap like we were doing in "The square moves faster on my machine".
+    // https://www.jasperdunn.com/blog/the-square-moves-faster-on-my-machine/
     try renderer.setVSync(.{ .on_each_num_refresh = 1 });
 
     const point = Point{
