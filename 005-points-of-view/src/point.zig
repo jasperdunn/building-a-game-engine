@@ -23,8 +23,8 @@ pub const Point = struct {
         return .{
             .position = .{
                 .x = (self.position.x + 1) / 2 * width,
-                // We have to flip the sign for the Y axis, since NDCs have +Y up,
-                // whereas screen space coordinates have +Y down.
+                // We have to flip the sign for the y axis, since NDCs have +y up,
+                // whereas screen space coordinates have +y down.
                 .y = (1 - self.position.y) / 2 * height,
                 .z = self.position.z,
             },
@@ -38,7 +38,7 @@ pub const Point = struct {
         return .{
             .position = .{
                 // We divide x and y by the point's distance from the camera, which is -z since the
-                // camera faces down the negative Z axis. This makes things appear smaller the further away
+                // camera faces down the negative z axis. This makes things appear smaller the further away
                 // they are. This is the perspective divide.
                 .x = self.position.x / -self.position.z,
                 .y = self.position.y / -self.position.z,
