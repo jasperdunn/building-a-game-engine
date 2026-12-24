@@ -41,6 +41,7 @@ zig build 003-the-square-moves-faster-on-my-machine/begin
 | 4   | [Lost in space](https://www.jasperdunn.com/blog/lost-in-space/)                                                 | [`004-lost-in-space/begin`](004-lost-in-space/begin)                                                 | [`004-lost-in-space/end`](004-lost-in-space/end)                                                 |
 | 5   | [Points of view](https://www.jasperdunn.com/blog/points-of-view/)                                               | [`005-points-of-view/begin`](005-points-of-view/begin)                                               | [`005-points-of-view/end`](005-points-of-view/end)                                               |
 | 6   | [The way the cube spins](https://www.jasperdunn.com/blog/the-way-the-cube-spins/)                               | [`006-the-way-the-cube-spins/begin`](006-the-way-the-cube-spins/begin)                               | [`006-the-way-the-cube-spins/end`](006-the-way-the-cube-spins/end)                               |
+| 7   | [Back in shape](https://www.jasperdunn.com/blog/back-in-shape/)                                                 | [`007-back-in-shape/begin`](007-back-in-shape/begin)                                                 | [`007-back-in-shape/end`](007-back-in-shape/end)                                                 |
 
 ## Installing Zig
 

@@ -21,7 +21,7 @@ pub const Point = struct {
     pub fn toScreenSpace(self: Point, width: f32, height: f32) Point {
         return .{
             .x = (self.x + 1) / 2 * width,
-            // We have to flip the sign for the y axis, since NDCs have +y up,
+            // We have to flip the sign for the y-axis, since NDCs have +y up,
             // whereas screen space coordinates have +y down.
             .y = (1 - self.y) / 2 * height,
             .size = self.size,
