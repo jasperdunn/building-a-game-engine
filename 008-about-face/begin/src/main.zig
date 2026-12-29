@@ -127,7 +127,7 @@ fn draw(scene: *const Scene) !void {
 
     try scene.renderer.setDrawColor(.{ .r = 0, .g = 0, .b = 0, .a = 255 });
 
-    var screen_positions: [vertices.len]sdl3.rect.FPoint = undefined;
+    var screen_points: [vertices.len]Point = undefined;
 
     // Vertices
     for (vertices, 0..) |model_position, index| {
@@ -139,16 +139,16 @@ fn draw(scene: *const Scene) !void {
         const point = Point{ .position = view_position, .size = 0.2 };
         const screen_point = point.toNDC(aspect_ratio, fov_y).toScreenSpace(window_width, window_height);
 
-        screen_positions[index] = .{ .x = screen_point.position.x, .y = screen_point.position.y };
+        screen_points[index] = screen_point;
         try scene.renderer.renderFillRect(screen_point.toRect());
     }
 
     // Edges
     for (edges) |edge| {
-        const start = screen_positions[edge[0]];
-        const end = screen_positions[edge[1]];
+        const start = screen_points[edge[0]];
+        const end = screen_points[edge[1]];
 
-        try scene.renderer.renderLine(start, end);
+        try scene.renderer.renderLine(start.toFPoint(), end.toFPoint());
     }
 
     try scene.renderer.present();

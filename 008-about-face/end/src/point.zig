@@ -17,6 +17,10 @@ pub const Point = struct {
         };
     }
 
+    pub fn toFPoint(self: Point) sdl3.rect.FPoint {
+        return .{ .x = self.position.x, .y = self.position.y };
+    }
+
     /// Convert a point from view space to normalized device coordinates (NDC)
     /// by applying a basic perspective projection and the perspective divide.
     /// `fov_y` is the vertical field of view in radians.

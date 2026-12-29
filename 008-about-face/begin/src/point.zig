@@ -6,6 +6,10 @@ pub const Point = struct {
     position: Vec3,
     size: f32,
 
+    pub fn toFPoint(self: Point) sdl3.rect.FPoint {
+        return .{ .x = self.position.x, .y = self.position.y };
+    }
+
     pub fn toRect(self: Point) sdl3.rect.FRect {
         const half_size = self.size / 2;
 
